@@ -1,10 +1,11 @@
-"""Elemental Canvas - Step 7: clickable toolbar and custom colors.
+"""Elemental Canvas: fullscreen, clickable toolbar and custom colors.
 
 Requires: python -m pip install pygame-ce
 Run: python main.py
 
 Choose an element, pick a swatch or enter a 6-character HEX color,
 then paint in the canvas. Save PNG files with S or the Save button.
+Press F11 to toggle fullscreen and Esc to quit.
 """
 
 from datetime import datetime
@@ -28,8 +29,11 @@ WHITE = (245, 245, 250)
 MUTED = (168, 177, 195)
 GREEN = (145, 245, 165)
 
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Elemental Canvas - Step 7")
+# Start in fullscreen. SCALED preserves the original 1000x780 layout,
+# including correct mouse positions, on monitors of different resolutions.
+fullscreen = True
+screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED | pygame.FULLSCREEN)
+pygame.display.set_caption("Elemental Canvas")
 clock = pygame.time.Clock()
 
 # Keep painting and animated particles separate from the interface.
@@ -318,9 +322,11 @@ def draw_interface():
     draw_button(save_rect, "Save PNG", active=True, accent=GREEN)
 
     controls = font_small.render(
-        "Drag to paint  |  1-4 elements  |  [ ] brush  |  - = density  |  C clear  |  S save  |  Esc exit",
+        "Drag to paint  |  1-4 elements  |  [ ] brush  |  - = density  |  C clear  |  S save",
         True, MUTED)
-    screen.blit(controls, controls.get_rect(center=(WIDTH // 2, 712)))
+    screen.blit(controls, controls.get_rect(center=(WIDTH // 2, 706)))
+    keys_hint = font_small.render("F11 fullscreen/windowed  |  Esc exit", True, MUTED)
+    screen.blit(keys_hint, keys_hint.get_rect(center=(WIDTH // 2, 730)))
     if status_text and pygame.time.get_ticks() < status_until:
         message = font_small.render(status_text[:110], True, GREEN)
         screen.blit(message, message.get_rect(center=(WIDTH // 2, 751)))
@@ -365,6 +371,15 @@ while running:
                         elif save_rect.collidepoint(position):
                             save_requested = True
         elif event.type == pygame.KEYDOWN:
+            # Toggle between fullscreen and windowed mode with F11.
+            # Recreating the display is more reliable than toggle_fullscreen()
+            # on some Windows/Pygame setups; the logical canvas size stays put.
+            if event.key == pygame.K_F11:
+                fullscreen = not fullscreen
+                flags = pygame.SCALED | (pygame.FULLSCREEN if fullscreen else 0)
+                screen = pygame.display.set_mode((WIDTH, HEIGHT), flags)
+                show_status("Fullscreen" if fullscreen else "Windowed mode")
+                continue
             if hex_focused:
                 if event.key == pygame.K_RETURN:
                     apply_hex_color()

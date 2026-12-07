@@ -2,15 +2,15 @@
 
 ## Demo
 
-**Demo Video:** [Watch my Elemental Canvas demonstration](PASTE-YOUR-VIDEO-URL-HERE)
+**Demo Video:** [Watch my Elemental Canvas demonstration]https://youtu.be/ryJa-RX7bmk
 
-> Replace `PASTE-YOUR-VIDEO-URL-HERE` with the link to your finished project video before submitting. Make sure your instructor can open the link.
+
 
 ## GitHub Repository
 
-**GitHub Repo:** [Elemental Canvas on GitHub](https://github.com/YOUR-USERNAME/elemental-canvas)
+**GitHub Repo:** [Elemental Canvas on GitHub]https://github.com/PerrionHervey/elemental-canvas.git
 
-> Replace `YOUR-USERNAME` with your actual GitHub username before submitting.
+
 
 ## Description
 
